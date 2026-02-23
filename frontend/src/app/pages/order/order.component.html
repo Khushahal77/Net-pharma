@@ -1,0 +1,66 @@
+<div class="page orders-page">
+  <div class="orders-container">
+    <h1 class="page-title">My Orders</h1>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="empty-state">
+      <p>Loading orders...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error" class="empty-state">
+      <p class="error-text">{{ error }}</p>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && !error && orders.length === 0" class="empty-state">
+      <div class="empty-state-icon">📦</div>
+      <h2 class="empty-state-title">No Orders Yet</h2>
+      <p class="empty-state-subtitle">You haven't placed any orders yet.</p>
+      <a routerLink="/home" class="btn-start-shopping">Start Shopping</a>
+    </div>
+
+    <!-- Orders List -->
+    <div *ngIf="!loading && orders.length > 0" class="orders-list">
+      <div *ngFor="let order of orders" class="order-card">
+        <div class="card-header">
+          <div class="order-id-section">
+            <span class="order-id-label">Order ID</span>
+            <h3 class="order-id">#{{ order.id }}</h3>
+          </div>
+          <div class="status-section">
+            <span class="status-badge" [ngClass]="getStatusClass(order.status)">
+              {{ order.status }}
+            </span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="info-row">
+            <div class="info-item">
+              <span class="info-label">Order Date</span>
+              <p class="info-value">{{ order.date }}</p>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Total Amount</span>
+              <p class="info-value amount">₹{{ order.total }}</p>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Items</span>
+              <p class="info-value">{{ getItemCount(order) }}</p>
+            </div>
+          </div>
+
+          <!-- Order Items Detail -->
+          <div class="order-items-detail">
+            <div *ngFor="let item of order.items" class="order-item-row">
+              <span class="item-name">{{ item.productName }}</span>
+              <span class="item-qty">x{{ item.quantity }}</span>
+              <span class="item-unit-price">₹{{ item.unitPrice }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

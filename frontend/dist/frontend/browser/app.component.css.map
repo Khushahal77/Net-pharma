@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["angular:styles/component:css;c592aa879b2084a220ca163fa5515786fd4999509c80b67a2b35cf03a40da3fa;C:/Users/sande/OneDrive/Desktop/HCL Hackathon/frontend/src/app/app.component.ts"],
+  "sourcesContent": ["\n    .main-content {\n      min-height: calc(100vh - 60px);\n      padding: 24px;\n      box-sizing: border-box;\n    }\n  "],
+  "mappings": ";AACI,CAAC;AACC,cAAY,KAAK,MAAM,EAAE;AACzB,WAAS;AACT,cAAY;AACd;",
+  "names": []
+}
